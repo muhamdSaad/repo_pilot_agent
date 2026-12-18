@@ -3,6 +3,7 @@ import { ChatOpenAI, OpenAIEmbeddings } from '@langchain/openai';
 
 const llm: ChatOpenAI = new ChatOpenAI({
     model: env.AI_MODEL,
+    maxTokens: 4000,
     configuration: { baseURL: env.OPENROUTER_ENDPOINT },
     apiKey: env.OPENROUTER_API_KEY,
     modelKwargs: { provider: { require_parameters: true } }
